@@ -1,0 +1,34 @@
+﻿
+@{
+    var user = ViewBag.UserSelect;
+}
+<div class="row">
+    <div class="col-md-4">
+        <div class="row">
+            <div class="col-md-4">
+                <form asp-action="Edit">
+                    <div class="form-group">
+                        <label class="control-label">نقش کاربر</label>
+                        <select style="width: 200px" name="role" class="form-control" asp-items="ViewBag.RoleSelect"></select>
+
+                    </div>
+                    <div class="form-group">
+                        <label class="control-label">کاربر</label>
+                        <select name="id" class="control-label">
+
+                            <option value="@user.Id">
+                                @user.UserName
+                            </option>
+
+
+                        </select>
+
+                    </div>
+                    <div class="form-group">
+                        <input type="submit" value="ویرایش" class="btn btn-primary" />
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

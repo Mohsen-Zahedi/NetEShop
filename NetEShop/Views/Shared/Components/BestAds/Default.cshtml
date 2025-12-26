@@ -1,0 +1,69 @@
+﻿@using Domain
+@model IEnumerable<SaleAd>
+
+<!-- trending-ads -->
+<div class="section trending-ads">
+	<div class="section-title tab-manu">
+		<h4>پربازدیدترین آگهی‌ها</h4>
+		<!-- Nav tabs -->
+		<ul class="nav nav-tabs" role="tablist">
+            <li role="presentation"><a class="active" data-toggle="tab">پربازدیدترین آگهی‌ها</a></li>
+		</ul>
+	</div>
+
+	<!-- Tab panes -->
+	<div class="tab-content">
+		<!-- tab-pane -->
+		<div role="tabpanel" class="tab-pane fade in active show" id="recent-ads">
+            @if (Model.Any())
+            {
+                foreach (var item in Model)
+                {
+                    <!-- ad-item -->
+                    <div class="ad-item w-100 row">
+                        <div class="item-image-box col-lg-4">
+                            <!-- item-image -->
+                            <div class="item-image">
+                                @if (item._SaleAd_PhotoGalleries.Any())
+                                {
+                                    <a href="/Home/AdSingel?id=@item.ID"><img src="/Upload/Ad/@item._SaleAd_PhotoGalleries.FirstOrDefault()?.Title" alt="@item.Title" class="img-fluid"></a>
+                                }
+                                else
+                                {
+                                    <a href="/Home/AdSingel?id=@item.ID"><img src="~/images/null.jpeg" alt="@item.Title" class="img-fluid"></a>
+                                }
+                            </div><!-- item-image -->
+                        </div><!-- item-image-box -->
+                        <!-- rending-text -->
+                        <div class="item-info col-lg-8">
+                            <!-- ad-info -->
+                            <div class="ad-info">
+                                <h3 class="item-price">  @item.Price تومان </h3>
+                                <h4 class="item-title"><a href="/Home/AdSingel?id=@item.ID">@item.Title 10</a></h4>
+                                <div class="item-cat">
+                                    <span><a href="/Home/CategoryDetails?idcategory=@item._SaleAd_Categories.Id">@item._SaleAd_Categories.Title</a></span>
+                                </div>
+                            </div><!-- ad-info -->
+
+                            <!-- ad-meta -->
+                            <div class="ad-meta">
+                                <div class="meta-content">
+                                    <span class="dated"><a href="#">@item.Date</a></span>
+                                    <a class="tag"><i class="fa fa-tags"></i>@item._SaleAd_ProductType.Title</a>
+                                </div>
+                            </div><!-- ad-meta -->
+                        </div><!-- item-info -->
+                    </div>
+
+                    <!-- ad-item -->
+                }
+            }
+            else
+            {
+                <div class="p-3">
+                    <span>آگهی ثبت نشده است</span>
+                </div>
+            }
+		</div><!-- tab-pane -->
+	</div>
+</div><!-- trending-ads -->	

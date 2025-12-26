@@ -1,0 +1,224 @@
+﻿@using Domain
+@using Microsoft.AspNetCore.Routing
+@using Microsoft.AspNetCore.WebUtilities
+@model IEnumerable<Domain.SaleAd>
+@{
+    List<ProductType> ProductTypes = ViewBag.ProductTypes;
+    List<Category?> categories = ViewBag.Categories;
+    Category? category = ViewBag.Category;
+}
+<section id="main" class="clearfix category-page main-categories">
+    <div class="container">
+        <div class="breadcrumb-section">
+            <!-- breadcrumb -->
+            <ol class="breadcrumb">
+                <li><a href="index.html">خانه</a></li>
+                <li>پست های دسته</li>
+            </ol><!-- breadcrumb -->
+            <h2 class="title">@category?.Title</h2>
+        </div>
+
+        <div class="category-info">
+            <div class="row">
+                <!-- accordion-->
+                <div class="col-lg-3 col-md-4">
+                    <div class="category-accordion tr-accordion" id="accordion">
+                        <div class="card">
+                            <div class="card-header" id="heading-1">
+                                <button data-toggle="collapse" data-target="#collapse-1" aria-expanded="true" aria-controls="collapse-1">همه دسته‌بندی‌ها</button>
+                            </div>
+
+                            <div id="collapse-1" class="collapse show" aria-labelledby="heading-1" data-parent="#accordion">
+                                <div class="card-body">
+                                    <ul>
+                                        @foreach (var item in categories)
+                                        {
+                                            <li class="my-2">
+                                                <a asp-controller="Home" asp-action="CategoryDetails" asp-route-idcategory="@item?.Id">
+                                                    <img src="~/Upload/Category/@item.Icon" style="max-width:40px" class="px-2" alt="@item.Title" />
+                                                    @item.Title
+                                                    @{
+                                                        int count = item._Category_SaleAds.Where(cat => cat.Status == true).Count();
+                                                    }
+                                                    <span>(@count)</span>
+                                                </a>
+                                            </li>
+                                        }
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header" id="heading-2">
+                                <button class="collapsed" data-toggle="collapse" data-target="#collapse-2" aria-expanded="false" aria-controls="collapse-2">وضعیت</button>
+                            </div>
+                            <div id="collapse-2" class="collapse" aria-labelledby="heading-2" data-parent="#accordion">
+                                <div class="card-body">
+
+                                    @if (ProductTypes != null)
+                                    {
+                                        List<int> lschecked = ViewBag.Filter;
+
+                                        <form asp-action="CategoryDetails" asp-controller="Home" method="get">
+                                            @foreach (var item in ProductTypes)
+                                            {
+                                                string ckeck = "";
+                                                if (lschecked.Contains(item.ID))
+                                                {
+                                                    ckeck = "checked";
+                                                }
+
+                                                <label><input @ckeck type="checkbox" name="filter" id="filter" onclick="Submite()" value="@item.ID">@item.Title</label>
+                                            }
+                                            <input type="hidden" value="@category.Id" name="idcategory">
+                                            <input type="submit" id="Filter_Btn" style="display:none;">
+                                        </form>
+                                    }
+                                    else
+                                    {
+                                        <label>موردی ثبت نشده</label>
+
+                                    }
+                                </div>
+                            </div>
+                        </div>
+
+                    </div><!-- accordion-->
+                </div>
+
+                <!-- recommended-ads -->
+                <div class="col-md-8 col-lg-7">
+                    <div class="section recommended-ads">
+                        <!-- featured-top -->
+                        <div class="featured-top">
+                            <h4>نتایج برای دسته "@category?.Title"</h4>
+
+                        </div><!-- featured-top -->
+                        @if (Model.Any())
+                        {
+                            foreach (var item in Model)
+                            {
+                                <!-- ad-item -->
+                                <div class="ad-item w-100 row">
+
+                                    <!-- item-image-box -->
+                                    <div class="item-image-box col-lg-4">
+                                        <!-- item-image -->
+                                        <div class="item-image">
+                                            @if (item._SaleAd_PhotoGalleries.Any())
+                                            {
+                                                <a href="/Home/AdSingel?id=@item.ID"><img src="/Upload/Ad/@item._SaleAd_PhotoGalleries.FirstOrDefault()?.Title" alt="@item.Title" class="img-fluid"></a>
+                                            }
+                                            else
+                                            {
+                                                <a href="/Home/AdSingel?id=@item.ID"><img src="~/images/null.jpeg" alt="@item.Title" class="img-fluid"></a>
+                                            }
+                                        </div><!-- item-image -->
+                                    </div><!-- item-image-box -->
+
+                                    <!-- rending-text -->
+                                    <div class="item-info col-lg-8">
+                                        <!-- ad-info -->
+                                        <div class="ad-info">
+                                            <h3 class="item-price"> @item.Price تومان </h3>
+                                            <h4 class="item-title"><a href="#">@item.Title</a></h4>
+                                            <div class="item-cat">
+                                                <span><a href="#">@item._SaleAd_Categories.Title</a></span>
+                                            </div>
+                                        </div><!-- ad-info -->
+                                        <!-- ad-meta -->
+                                        <div class="ad-meta">
+                                            <div class="meta-content">
+                                                <span class="dated"><a href="#">@item.Date</a></span>
+                                                <a href="#" class="tag"><i class="fa fa-tags"></i>@item._SaleAd_ProductType.Title</a>
+                                            </div>
+                                        </div><!-- ad-meta -->
+                                    </div><!-- item-info -->
+                                </div>
+
+                                <!-- ad-item -->
+                            }
+                        }
+                        else
+                        {
+                            <div class="px-4">
+                                <span>موردی یافت نشد</span>
+                            </div>
+                        }
+
+                        @{
+                            // لیست filter فعلی
+                            var filters = Context.Request.Query["filter"];
+
+                            // مسیر پایه (Controller + Action + idcategory)
+                            var basePath = Url.Action("CategoryDetails", "Home", new { idcategory = category?.Id });
+
+                            Func<int, string> BuildPageLink = pageNumber =>
+                            {
+                                var queryParams = new List<KeyValuePair<string, string>>();
+
+                                // اضافه کردن pageNumber
+                                queryParams.Add(new KeyValuePair<string, string>("PageNumber", pageNumber.ToString()));
+
+                                // اضافه کردن تمام filter ها
+                                foreach (var f in filters)
+                                {
+                                    queryParams.Add(new KeyValuePair<string, string>("filter", f));
+                                }
+
+                                // لینک نهایی
+                                return QueryHelpers.AddQueryString(basePath, queryParams);
+                            };
+                        }
+                        <div class="text-center">
+                            <ul class="pagination">
+                                @if (ViewBag.pageNumber > 1)
+                                {
+                                    <li><a href="@BuildPageLink(1)">1</a></li>
+                                }
+                                @if (ViewBag.pageNumber > 3)
+                                {
+                                    <li><a href="@BuildPageLink(ViewBag.pageNumber - 2)">@(ViewBag.pageNumber - 2)</a></li>
+                                }
+                                @if (ViewBag.pageNumber > 2)
+                                {
+                                    <li><a href="@BuildPageLink(ViewBag.pageNumber - 1)">@(ViewBag.pageNumber - 1)</a></li>
+                                }
+                                <li class="active"><a href="@BuildPageLink(ViewBag.pageNumber)">@ViewBag.pageNumber</a></li>
+                                @if ((ViewBag.pageNumber + 1) <= ViewBag.pageNumberCount)
+                                {
+                                    <li><a href="@BuildPageLink(ViewBag.pageNumber + 1)">@(ViewBag.pageNumber + 1)</a></li>
+                                }
+                                @if ((ViewBag.pageNumber + 2) <= ViewBag.pageNumberCount)
+                                {
+                                    <li><a href="@BuildPageLink(ViewBag.pageNumber + 2)">@(ViewBag.pageNumber + 2)</a></li>
+                                }
+                                @if (ViewBag.pageNumberCount > 3 && ViewBag.pageNumber != ViewBag.pageNumberCount && ViewBag.pageNumberCount != ViewBag.pageNumber + 2 && ViewBag.pageNumberCount != ViewBag.pageNumber + 1 && ViewBag.pageNumber > 3)
+                                {
+                                    <li><a>...</a></li>
+                                }
+                                @if (ViewBag.pageNumberCount > 3 && ViewBag.pageNumber != ViewBag.pageNumberCount && ViewBag.pageNumberCount != ViewBag.pageNumber + 2 && ViewBag.pageNumberCount != ViewBag.pageNumber + 1)
+                                {
+                                    <li><a href="@BuildPageLink(ViewBag.pageNumberCount)">@ViewBag.pageNumberCount</a></li>
+                                }
+                            </ul>
+                        </div>
+
+                    </div>
+                </div><!-- recommended-ads -->
+
+
+            </div>
+        </div>
+    </div><!-- container -->
+</section>
+
+@section Scripts
+{
+    <script>
+             function Submite() {
+            document.getElementById("Filter_Btn").click()
+        }
+    </script>
+}

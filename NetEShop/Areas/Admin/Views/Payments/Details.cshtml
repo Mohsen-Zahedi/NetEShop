@@ -1,0 +1,84 @@
+﻿@model Domain.Payment
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>اطلاعات پرداخت</h1>
+
+<div>
+    <h4>پرداخت ها</h4>
+    <br />
+    <dl class="row">
+
+        <div class="data-body bg-white border border-dark my-2 mx-1 p-2">
+            <dt class="col-12">
+                @Html.DisplayNameFor(model => model.Authority) <i class="bi bi-arrow-left"></i>
+            </dt>
+            <dd class="col-12">
+                @Html.DisplayFor(model => model.Authority)
+            </dd>
+            <div class="data-edge"></div>
+        </div>
+
+        <div class="data-body bg-white border border-dark my-2 mx-1 p-2">
+            <dt class="col-12">
+                @Html.DisplayNameFor(model => model.RefId) <i class="bi bi-arrow-left"></i>
+            </dt>
+            <dd class="col-12">
+                @Html.DisplayFor(model => model.RefId)
+            </dd>
+            <div class="data-edge"></div>
+        </div>
+
+        <div class="data-body bg-white border border-dark my-2 mx-1 p-2">
+            <dt class="col-12">
+                @Html.DisplayNameFor(model => model.AdId) <i class="bi bi-arrow-left"></i>
+            </dt>
+            <dd class="col-12">
+                @Html.DisplayFor(model => model.AdId)
+            </dd>
+            <div class="data-edge"></div>
+        </div>
+
+        <div class="data-body bg-white border border-dark my-2 mx-1 p-2">
+            <dt class="col-12">
+                @Html.DisplayNameFor(model => model.UserId) <i class="bi bi-arrow-left"></i>
+            </dt>
+            <dd class="col-12">
+                @Html.DisplayFor(model => model.UserId)
+            </dd>
+            <div class="data-edge"></div>
+        </div>
+
+        <div class="data-body bg-white border border-dark my-2 mx-1 p-2">
+            <dt class="col-12">
+                @Html.DisplayNameFor(model => model.Price) <i class="bi bi-arrow-left"></i>
+            </dt>
+            <dd class="col-12">
+                @Html.DisplayFor(model => model.Price)
+            </dd>
+            <div class="data-edge"></div>
+        </div>
+
+        <div class="data-body bg-white border border-dark my-2 mx-1 p-2">
+            <dt class="col-12">
+                @Html.DisplayNameFor(model => model.Status) <i class="bi bi-arrow-left"></i>
+            </dt>
+            <dd class="col-12">
+                @if (Model.Status)
+                {
+                    <span class="badge badge-success">موفق</span>
+                }
+                else
+                {
+                    <span class="badge badge-danger">ناموفق</span>
+                }
+            </dd>
+            <div class="data-edge"></div>
+        </div>
+    </dl>
+</div>
+<div>
+    <a asp-action="Index">بازگشت</a>
+</div>

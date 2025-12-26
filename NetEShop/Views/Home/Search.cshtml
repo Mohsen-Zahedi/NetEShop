@@ -1,0 +1,125 @@
+﻿@model IEnumerable<Domain.SaleAd>
+@{
+    ViewData["Title"] = "جستجو";
+    var id = ViewBag.id;
+    var text = ViewBag.text;
+}
+
+<section id="main" class="clearfix category-page main-categories">
+    <div class="container">
+        <div class="breadcrumb-section">
+            <!-- breadcrumb -->
+            <ol class="breadcrumb">
+                <li><a href="/">خانه</a></li>
+                <li>جستجو</li>
+            </ol><!-- breadcrumb -->
+
+        </div>
+
+        <div class="category-info">
+            <div class="row">
+                <!-- recommended-ads -->
+                <div class="col-md-12 col-lg-12">
+                    <div class="section recommended-ads">
+
+                        @if (Model.Any())
+                        {
+                            foreach (var item in Model)
+                            {
+                                <!-- ad-item -->
+                                <div class="ad-item w-100 row">
+                                    <!-- item-image -->
+                                    <div class="item-image-box col-lg-4">
+                                        <div class="item-image">
+                                            @if (item._SaleAd_PhotoGalleries.Any())
+                                            {
+                                                <a href="/Home/AdSingel?id=@item.ID"><img src="/Upload/Ad/@item._SaleAd_PhotoGalleries.FirstOrDefault()?.Title" alt="@item.Title" class="img-fluid"></a>
+                                            }
+                                            else
+                                            {
+                                                <a href="/Home/AdSingel?id=@item.ID"><img src="~/images/null.jpeg" alt="@item.Title" class="img-fluid"></a>
+                                            }
+                                        </div><!-- item-image -->
+                                    </div>
+
+                                    <!-- rending-text -->
+                                    <div class="item-info col-lg-8">
+                                        <!-- ad-info -->
+                                        <div class="ad-info">
+                                            <h3 class="item-price"> @item.Price تومان </h3>
+                                            <h4 class="item-title"><a href="#">@item.Title</a></h4>
+                                            <div class="item-cat">
+                                                <span><a>@item._SaleAd_Categories.Title</a></span>
+                                            </div>
+                                        </div><!-- ad-info -->
+                                        <!-- ad-meta -->
+                                        <div class="ad-meta">
+                                            <div class="meta-content">
+                                                <span class="dated"><a href="#">@item.Date</a></span>
+                                                <a href="#" class="tag"><i class="fa fa-tags"></i>جدید</a>
+                                            </div>
+                                            <!-- item-info-right -->
+                                            <div class="user-option pull-right">
+                                                <a href="#" data-toggle="tooltip" data-placement="top" title="ایران- تهران">
+                                                    <i class="fa fa-map-marker"></i>
+                                                </a>
+                                                <a class="online" href="#" data-toggle="tooltip" data-placement="top" title="شخصی">
+                                                    <i class="fa fa-user"></i>
+                                                </a>
+                                            </div><!-- item-info-right -->
+                                        </div><!-- ad-meta -->
+                                    </div><!-- item-info -->
+                                </div>
+
+                                <!-- ad-item -->
+                            }
+                        }
+                        else
+                        {
+                            <div class="p-3 row">
+                                <span>متاسفانه موردی یافت نشد</span>
+                            </div>
+                        }
+
+                        <!-- pagination  -->
+                        <div class="text-center">
+                            <ul class="pagination">
+                                @if (ViewBag.pageNumber > 1)
+                                {
+                                    <li><a asp-controller="Home" asp-action="Search" asp-route-id="@id" asp-route-text="@text" asp-route-PageNumber="1">1</a></li>
+                                }
+                                @if (ViewBag.pageNumber > 3)
+                                {
+                                    <li><a asp-controller="Home" asp-action="Search" asp-route-id="@id" asp-route-text="@text" asp-route-PageNumber="@(ViewBag.pageNumber - 2)">@(ViewBag.pageNumber - 2)</a></li>
+                                }
+                                @if (ViewBag.pageNumber > 2)
+                                {
+                                    <li><a asp-controller="Home" asp-action="Search" asp-route-id="@id" asp-route-text="@text" asp-route-PageNumber="@(ViewBag.pageNumber - 1)">@(ViewBag.pageNumber - 1)</a></li>
+                                }
+                                <li class="active"><a asp-controller="Home" asp-action="Search" asp-route-id="@id" asp-route-text="@text" asp-route-PageNumber="@ViewBag.pageNumber">@ViewBag.pageNumber</a></li>
+                                @if ((ViewBag.pageNumber + 1) <= ViewBag.pageNumberCount)
+                                {
+                                    <li><a asp-controller="Home" asp-action="Search" asp-route-id="@id" asp-route-text="@text" asp-route-PageNumber="@(ViewBag.pageNumber + 1)">@(ViewBag.pageNumber + 1)</a></li>
+                                }
+                                @if ((ViewBag.pageNumber + 2) <= ViewBag.pageNumberCount)
+                                {
+                                    <li><a asp-controller="Home" asp-action="Search" asp-route-id="@id" asp-route-text="@text" asp-route-PageNumber="@(ViewBag.pageNumber + 2)">@(ViewBag.pageNumber + 2)</a></li>
+                                }
+                                @if (ViewBag.pageNumberCount > 3 && ViewBag.pageNumber != ViewBag.pageNumberCount && ViewBag.pageNumberCount != ViewBag.pageNumber + 2 && ViewBag.pageNumberCount != ViewBag.pageNumber + 1 && ViewBag.pageNumber > 3)
+                                {
+                                    <li><a>...</a></li>
+                                }
+                                @if (ViewBag.pageNumberCount > 3 && ViewBag.pageNumber != ViewBag.pageNumberCount && ViewBag.pageNumberCount != ViewBag.pageNumber + 2 && ViewBag.pageNumberCount != ViewBag.pageNumber + 1)
+                                {
+                                    <li><a asp-controller="Home" asp-action="Search" asp-route-id="@id" asp-route-text="@text" asp-route-PageNumber="@ViewBag.pageNumberCount">@ViewBag.pageNumberCount</a></li>
+                                }
+                            </ul>
+                        </div><!-- pagination  -->
+                    </div>
+                </div><!-- recommended-ads -->
+
+
+            </div>
+        </div>
+    </div><!-- container -->
+</section>

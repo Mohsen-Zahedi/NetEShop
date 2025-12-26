@@ -1,0 +1,66 @@
+﻿@using Domain
+@model IEnumerable<SaleAd>
+
+<div class="section featureds">
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="featured-top">
+                <h4>جدیدترین آگهی‌ها</h4>
+            </div>
+        </div>
+    </div>
+
+    <!-- featured-slider -->
+    <div class="featured-slider">
+        <div id="featured-slider-two">
+            <!-- featured -->
+            @if (Model.Any())
+            {
+                foreach (var item in Model)
+                {
+                    <div class="featured">
+                        <div class="featured-image">
+                            @if (item._SaleAd_PhotoGalleries.Any())
+                            {
+                                <a href="/Home/AdSingel?id=@item.ID"><img src="/Upload/Ad/@item._SaleAd_PhotoGalleries.FirstOrDefault().Title" alt="@item.Title" class="img-fluid"></a>
+                            }
+                            else
+                            {
+                                <a href="/Home/AdSingel?id=@item.ID"><img src="~/images/null.jpeg" alt="@item.Title" class="img-fluid"></a>
+                            }
+                        </div>
+
+                        <!-- ad-info -->
+                        <div class="ad-info">
+                            <h3 class="item-price">@item.Price تومان</h3>
+                            <h4 class="item-title"><a href="/Home/AdSingel?id=@item.ID">@item.Title</a></h4>
+                            <div class="item-cat">
+                                <span><a href="/Home/CategoryDetails?idcategory=@item._SaleAd_Categories.Id">@item._SaleAd_Categories.Title</a></span>
+                            </div>
+                        </div><!-- ad-info -->
+                        <!-- ad-meta -->
+                        <div class="ad-meta">
+                            <div class="meta-content">
+                                <span class="dated"><a href="#">@item.Date</a></span>
+                            </div>
+                            <!-- item-info-right -->
+                            <div class="user-option pull-right">
+                                <a href="#" data-toggle="tooltip" data-placement="top" title="ایران- تهران"><i class="fa fa-map-marker"></i> </a>
+                                <a href="#" data-toggle="tooltip" data-placement="top" title="شخصی"><i class="fa fa-user"></i> </a>
+                            </div><!-- item-info-right -->
+                        </div><!-- ad-meta -->
+                    </div>
+
+                    <!-- featured -->
+                }
+            }
+            else
+            {
+                <div class="featured">
+                    <span>آگهی ثبت نشده است</span>
+                </div>
+            }
+
+        </div><!-- featured-slider -->
+    </div><!-- #featured-slider -->
+</div>

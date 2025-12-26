@@ -1,0 +1,35 @@
+﻿@model IEnumerable<Domain.ConfigEmail>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>پیکر بندی ایمیل</h1>
+
+<p>
+    <a class="px-3 btn btn-success" asp-action="Create"><i class="bi bi-plus-circle"></i></a>
+</p>
+<table class="table bg-white">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Username)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Username)
+            </td>
+            <td>
+                    <a class="btn btn-sm btn-warning" asp-action="Edit" asp-route-id="@item.ID"><i class="bi bi-pencil-square text-white"></i></a>
+                    <a class="btn btn-sm btn-info" asp-action="Details" asp-route-id="@item.ID"><i class="bi bi-info-square"></i></a>
+                    <a class="btn btn-sm btn-danger" asp-action="Delete" asp-route-id="@item.ID"><i class="bi bi-trash3"></i></a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

@@ -1,0 +1,60 @@
+﻿@model Domain.ConfigEmail
+
+@{
+    ViewData["Title"] = "Delete";
+}
+
+<h1>حذف</h1>
+
+<h3>از حذف این مورد اطمینان دارید؟</h3>
+<div>
+    <h4>پیکر بندی ایمیل</h4>
+    <br />
+    <dl class="row">
+        <div class="data-body bg-white border border-dark my-2 mx-1 p-2">
+            <dt class="col-12">
+                @Html.DisplayNameFor(model => model.Username) <i class="bi bi-arrow-left"></i>
+            </dt>
+            <dd class="col-12">
+                @Html.DisplayFor(model => model.Username)
+            </dd>
+            <div class="data-edge"></div>
+        </div>
+
+        <div class="data-body bg-white border border-dark my-2 mx-1 p-2">
+            <dt class="col-12">
+                @Html.DisplayNameFor(model => model.Port) <i class="bi bi-arrow-left"></i>
+            </dt>
+            <dd class="col-12">
+                @Html.DisplayFor(model => model.Port)
+            </dd>
+            <div class="data-edge"></div>
+        </div>
+
+        <div class="data-body bg-white border border-dark my-2 mx-1 p-2">
+            <dt class="col-12">
+                @Html.DisplayNameFor(model => model.Password) <i class="bi bi-arrow-left"></i>
+            </dt>
+            <dd class="col-12">
+                @Html.DisplayFor(model => model.Password)
+            </dd>
+            <div class="data-edge"></div>
+        </div>
+
+        <div class="data-body bg-white border border-dark my-2 mx-1 p-2">
+            <dt class="col-12">
+                @Html.DisplayNameFor(model => model.Smtp) <i class="bi bi-arrow-left"></i>
+            </dt>
+            <dd class="col-12">
+                @Html.DisplayFor(model => model.Smtp)
+            </dd>
+            <div class="data-edge"></div>
+        </div>
+    </dl>
+    
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="ID" />
+        <input type="submit" value="حذف" class="btn btn-danger" /> |
+        <a asp-action="Index">بازگشت</a>
+    </form>
+</div>

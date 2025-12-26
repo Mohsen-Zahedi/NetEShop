@@ -1,0 +1,38 @@
+﻿@model IEnumerable<Microsoft.AspNetCore.Identity.IdentityRole>
+@{
+    ViewData["Title"] = "Role Manager";
+}
+
+<p>
+    <a class="px-3 btn btn-success" asp-action="Create"><i class="bi bi-plus-circle"></i></a>
+    <a class="px-3 btn btn-primary" asp-action="Listuser"><i class="bi bi-file-person"></i></a>
+</p>
+
+<div class="card">
+    <div class="card-body">
+        <table class="table table-striped">
+
+            <thead>
+                <tr>
+                    <td>#</td>
+                    <td>نقش</td>
+                </tr>
+            </thead>
+            <tbody>
+                @{
+                    int i = 1;
+                    foreach (var role in Model)
+                    {
+                        <tr>
+                            <td>@i</td>
+                            <td>@role.Name</td>
+                        </tr>
+
+                        i++;
+                    }
+
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

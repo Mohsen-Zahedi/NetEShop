@@ -1,0 +1,28 @@
+﻿@using Domain
+@model IEnumerable<Category>
+
+<div class="section category-ad text-center">
+    <ul class="category-list">
+        @if (Model.Any())
+        {
+            @foreach (var item in Model)
+            {
+                <li class="category-item">
+                    <a href="/Home/CategoryDetails?idcategory=@item.Id">
+                        <div class="category-icon"><img src="/Upload/Category/@item.Icon" alt="@item.Title" class="img-fluid"></div>
+                        <span class="category-title">@item.Title</span>
+                        <span class="category-quantity">@item._Category_SaleAds.Where(cat => cat.Status ==true).Count()</span>
+                    </a>
+                </li>
+            }
+        }
+        else
+        {
+            <li>
+                <span>دسته ای ثبت نشده است</span>
+            </li>
+        }
+        <!-- category-item -->
+    </ul>
+</div>
+

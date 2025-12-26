@@ -1,0 +1,298 @@
+﻿@model InsertAdViewModel
+ @using Domain;
+ @using NetEShop.Models;
+ @using NetEShop.Data;
+
+@{
+    //Dependencies
+    var Rules = ViewBag.Rules;
+    var CategoryDetails = ViewBag.CategoryDetails;
+    var ProductTypes = ViewBag.ProductTypes;
+    var TypesOfAd = ViewBag.TypesOfAd;
+    //Data
+    var user = ViewBag.User;
+    var category = ViewBag.ProductCategory;
+    var subCategory = ViewBag.SubCategory;
+
+    ViewData["Title"] = "ثبت آگهی";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<section id="main" class="clearfix ad-details-page">
+    <div class="container">
+
+        <div class="breadcrumb-section">
+            <!-- breadcrumb -->
+            <ol class="breadcrumb">
+                <li><a href="/">خانه</a></li>
+                <li>افزودن آگهی</li>
+            </ol><!-- breadcrumb -->
+            <h2 class="title">@category.Title</h2>
+        </div><!-- banner -->
+
+        <div class="adpost-details">
+            <div class="row">
+                <div class="col-lg-8">
+                    <form asp-action="InsertAd" asp-controller="Account" method="post" enctype="multipart/form-data">
+                        <input type="hidden" value="@subCategory.Id" asp-for="SubCategoryId" />
+                        <input type="hidden" value="@category.Id" asp-for="CategoryID" />
+                        <div asp-validation-summary="All" class="text-danger"></div>
+
+                        <fieldset>
+                            <div class="section postdetails">
+                                <h4>محصول و خدمت خود را بفروشید  <span class="pull-right">* فیلدهای اجباری</span></h4>
+                                <div class="form-group selected-product">
+                                    <ul class="select-category list-inline">
+                                        <li>
+                                            <a href="/">
+                                                <span class="select">
+                                                    <img src="/Upload/Category/@category.Icon" alt="@category.Title" class="img-fluid">
+                                                </span>
+                                                @category.Title
+                                            </a>
+                                        </li>
+
+                                        <li class="active">
+                                            <a href="#">@subCategory.Title</a>
+                                        </li>
+                                    </ul>
+
+                                </div>
+                                <div class="row form-group">
+                                    <label class="col-sm-3">نوع آگهی<span class="required">*</span></label>
+                                    <div class="col-sm-9 user-type">
+
+                                        @if (TypesOfAd == null)
+                                        {
+                                            <span>موردی ثبت نشده</span>
+                                        }
+                                        else
+                                        {
+                                            @foreach (var item in TypesOfAd)
+                                            {
+                                                <label class="labelunset px-2 text-muted">
+                                                    <input asp-for="TypeOfAdId" class="unset" type="radio" value="@item.ID"> @item.Title
+                                                 </label>
+                                            }
+
+                                        }
+                                    </div>
+                                </div>
+                                <div class="row form-group add-title">
+                                    <label asp-for="Title" class="col-sm-3 label-title"></label>
+                                    <div class="col-sm-9">
+                                        <input asp-for="Title" class="form-control" id="text" placeholder=" مثال: عنوان را بنویسید " />
+                                        <span asp-validation-for="Title" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="row form-group add-image">
+                                    <label class="col-sm-3 label-title">عکس‌های آگهی شما <span>(این تصویر به عنوان کاور قرار میگیرد )</span> </label>
+                                    <div class="col-sm-9">
+                                        <h5><i class="fa fa-upload" aria-hidden="true"></i>فایل‌ها را برای آپلود انتخاب کنید/ فایل‌ها را بکشید و بیندازید <span>می‌توانید چندین عکس بفرسید.</span></h5>
+                                        <div class="upload-section">
+                                            <label class="upload-image" for="upload-image-one">
+                                                <input type="file" id="upload-image-one" asp-for="uploadimage">
+                                            </label>
+                                            <label class="upload-image" for="upload-image-two">
+                                                <input type="file" id="upload-image-two" asp-for="uploadimage">
+                                            </label>
+                                            <label class="upload-image" for="upload-image-three">
+                                                <input type="file" id="upload-image-three" asp-for="uploadimage">
+                                            </label>
+
+                                            <label class="upload-image" for="upload-imagefour">
+                                                <input type="file" id="upload-imagefour" asp-for="uploadimage">
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row form-group select-condition">
+                                    <label class="col-sm-3">وضعیت<span class="required">*</span></label>
+                                    <div class="col-sm-9">
+                                        @if (ProductTypes == null)
+                                        {
+                                            <span>موردی ثبت نشده</span>
+                                        }
+                                        else
+                                        {
+                                            @foreach (var item in ProductTypes)
+                                            {
+                                                <label class="labelunset px-2 text-muted">
+                                                    <input asp-for=ProductTypeId class="unset" type="radio" value="@item.ID"> @item.Title
+                                                </label>
+                                            }
+
+                                        }
+
+                                    </div>
+                                </div>
+                                <div class="row form-group select-price">
+                                    <label class="col-sm-3 label-title">قیمت</label>
+                                    <div class="col-sm-9">
+                                        <label asp-for="Price"></label>
+                                        <input asp-for="Price" class="form-control" />
+                                        <span asp-validation-for="Price" class="text-danger"></span>
+
+                                    </div>
+                                </div>
+                                <div class="row form-group brand-name">
+                                    <label asp-for="Brand" class="col-sm-3 label-title"></label>
+
+                                    <div class="col-sm-9">
+                                        <input asp-for="Brand" class="form-control" placeholder="نام برند" />
+                                        <span asp-validation-for="Brand" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="row form-group additional">
+                                    <label class="col-sm-3 label-title">اطلاعات بیشتر<span class="required">*</span></label>
+                                    <div class="col-sm-9">
+                                        <div>
+                                            @if (CategoryDetails == null)
+                                            {
+                                                <span>موردی ثبت نشده</span>
+                                            }
+                                            else
+                                            {
+                                                foreach (var item in CategoryDetails)
+                                                {
+                                                    <label for="CategoryDetail" class="mx-2"><input type="checkbox" name="CategoryDetails" id="CategoryDetail" value="@item.ID"> @item.Title</label>
+                                                }
+                                            }
+
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row form-group model-name">
+                                    <label asp-for="Model" class="col-sm-3 label-title"></label>
+                                    <div class="col-sm-9">
+                                        <input asp-for="Model" class="form-control" placeholder="مدل محصول" />
+                                        <span asp-validation-for="Model" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="row form-group item-description">
+                                    <label asp-for="Description" class="col-sm-3 label-title"></label>
+                                    <div class="col-sm-9">
+                                        <textarea asp-for="Description  " class="form-control" placeholder="در مورد محصول خودتان توضیح دهید" rows="3"></textarea>
+                                        <span asp-validation-for="Description" class="text-danger"></span>
+
+                                    </div>
+                                </div>
+                                <div class="row form-group item-description">
+                                    <label asp-for="Text" class="col-sm-3 label-title"></label>
+                                    <div class="col-sm-9">
+                                        <textarea asp-for="Text" class="form-control" placeholder="در مورد محصول خودتان توضیح دهید" rows="8"></textarea>
+                                        <span asp-validation-for="Text" class="text-danger"></span>
+
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-sm-9 offset-sm-3">
+                                        <p>5000 واژه مانده است.</p>
+                                    </div>
+                                </div>
+                            </div><!-- section -->
+
+                            <div class="section seller-info">
+                                <h4>اطلاعات فروشنده</h4>
+                                <input asp-for="UserId" type="hidden" value="@user.Id" />
+                                <div class="row form-group">
+                                    <label class="col-sm-3 label-title">نام شما<span class="required">*</span></label>
+                                    <div class="col-sm-9">
+                                        <input type="text" disabled name="namefamily" class="form-control" placeholder="نام و نام خانوادگی" value="@user.NameFamily">
+                                    </div>
+                                </div>
+                                <div class="row form-group">
+                                    <label class="col-sm-3 label-title">ایمیل شما<span class="required">*</span></label>
+                                    <div class="col-sm-9">
+                                        <input type="email" disabled name="email" class="form-control" placeholder="email@mail.com" value="@user.Email">
+                                    </div>
+                                </div>
+                                <div class="row form-group">
+                                    <label class="col-sm-3 label-title">شماره موبایل<span class="required">*</span></label>
+                                    <div class="col-sm-9">
+                                        <input type="text" disabled name="mobileNumber" class="form-control" placeholder="09130000000" value="@user.PhoneNumber">
+                                    </div>
+                                </div>
+
+                            </div><!-- section -->
+
+                            <div class="section">
+                                <h4>آگهی خود را ویژه کنید</h4>
+                                <p>پاسخ بیشتر به معنای خریداران علاقه مند بیشتر است. با توجه به خریداران علاقه مند زیادتر ، شانس بهتری برای فروش با قیمت مورد نظر خود دارید. <a href="#">بیشتر بدانید</a></p>
+                                <ul class="premium-options">
+                                    <li class="premium">
+                                        <input type="radio" asp-for="premiumOption" value="1000" id="day-one">
+                                        <label for="day-one">تبلیغات منظم در هر روز</label>
+                                        <span> 1000تومان   </span>
+                                    </li>
+                                    <li class="premium">
+                                        <input type="radio" asp-for="premiumOption" value="2000" id="day-two">
+                                        <label for="day-two">آگهی برتر به مدت 3 روز</label>
+                                        <span> 3000تومان   </span>
+                                    </li>
+                                    <li class="premium">
+                                        <input type="radio" asp-for="premiumOption" value="3000" id="day-three">
+                                        <label for="day-three">آگهی برتر به مدت 7 روز</label>
+                                        <span> 5000تومان   </span>
+                                    </li>
+                                    <li class="premium">
+                                        <input type="radio" asp-for="premiumOption" value="4000" id="day-four">
+                                        <label for="day-four">آگهی برتر به مدت 10 روز</label>
+                                        <span> 10000تومان   </span>
+                                    </li>
+                                </ul>
+                            </div><!-- section -->
+
+                            <div class="section agreement">
+                                <label for="Rules">
+                                    <input type="checkbox" asp-for="Rules" id="Rules">
+                                    با کلیک کردن روی دکمه زیر برای ارسال آگهی شما شرایط  <a href="#">مقررات استفاده</a> و <a href="#">حفظ حریم شخصی</a> را پذیرفته‌اید
+                                    @if (TempData["RulesError"] != null)
+                                    {
+                                        <div class="text-danger">@TempData["RulesError"]</div>
+                                    }
+                                </label>
+                                <button type="submit" class="btn btn-primary">افزودن آگهی شما</button>
+                            </div><!-- section -->
+
+                        </fieldset>
+                    </form><!-- form -->
+                </div>
+
+
+                <!-- quick-rules -->
+                <div class="col-lg-4">
+                    <div class="section quick-rules">
+                        <h4>قوانین</h4>
+                        <p class="lead">ارسال آگهی همیشه در  <a href="#">کالا</a> رایگان است هرچند تمامی آگهی‌ها باید از قوانین سایت پیروی کنند!</p>
+
+                        <ul>
+                            @if (Rules == null)
+                            {
+                                <li>موردی ثبت نشده</li>
+                            }
+                            else
+                            {
+                                foreach (var item in Rules)
+                                {
+                                    <li>@item.Title</li>
+                                }
+                            }
+
+                        </ul>
+                    </div>
+                </div><!-- quick-rules -->
+            </div><!-- photos-ad -->
+        </div>
+    </div><!-- container -->
+</section>
+
+
+
+
+@* @section Scripts {
+    @{
+    await Html.RenderPartialAsync("_ValidationScriptsPartial");
+}
+} *@

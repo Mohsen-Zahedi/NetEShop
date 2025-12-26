@@ -1,0 +1,161 @@
+﻿@{
+    ViewData["Title"] = "پنل مدیریت";
+    var notChecked = ViewBag.NotChecked;
+    var contact = ViewBag.Contact;
+}
+
+<!-- Content Header (Page header) -->
+<div class="content-header">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                <h1 class="m-0 text-dark">پنل مدیریت</h1>
+            </div><!-- /.col -->
+        </div><!-- /.row -->
+    </div><!-- /.container-fluid -->
+</div>
+<!-- /.content-header -->
+<div class="bg-white rounded rounded-5 p-4 mb-4 mx-3 shadow-sm">
+    <h2 class="fw-bold mb-2">خوش آمدید</h2>
+    <p class="mb-0">از این بخش می‌توانید کاربران، آگهی ها، گزارش‌ها و تنظیمات سیستم را مدیریت کنید.</p>
+</div>
+<!-- Main content -->
+<section class="content">
+    <div class="container-fluid">
+        <!-- Info boxes -->
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="info-box">
+                    <span class="info-box-icon bg-info elevation-1"><i class="fa fa-eye"></i></span>
+
+                    <div class="info-box-content">
+                        <span class="info-box-text">بازدید ها</span>
+                        <span class="info-box-number">
+                            @ViewBag.visits
+                        </span>
+                    </div>
+                    <!-- /.info-box-content -->
+                </div>
+                <!-- /.info-box -->
+            </div>
+            <!-- /.col -->
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="info-box mb-3">
+                    <span class="info-box-icon bg-danger elevation-1"><i class="fa fa-bullhorn"></i></span>
+
+                    <div class="info-box-content">
+                        <span class="info-box-text">آگهی ها</span>
+                        <span class="info-box-number">@ViewBag.adCount</span>
+                    </div>
+                    <!-- /.info-box-content -->
+                </div>
+                <!-- /.info-box -->
+            </div>
+            <!-- /.col -->
+            <!-- fix for small devices only -->
+            <div class="clearfix hidden-md-up"></div>
+
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="info-box mb-3">
+                    <span class="info-box-icon bg-success elevation-1"><i class="fa fa-bar-chart"></i></span>
+
+                    <div class="info-box-content">
+                        <span class="info-box-text">گزارشات</span>
+                        <span class="info-box-number">@ViewBag.reportsCount</span>
+                    </div>
+                    <!-- /.info-box-content -->
+                </div>
+                <!-- /.info-box -->
+            </div>
+            <!-- /.col -->
+            <div class="col-xs-12 col-sm-6 col-md-3">
+                <div class="info-box mb-3">
+                    <span class="info-box-icon bg-warning elevation-1"><i class="fa fa-users"></i></span>
+
+                    <div class="info-box-content">
+                        <span class="info-box-text">اعضای سایت</span>
+                        <span class="info-box-number">@ViewBag.usersCount</span>
+                    </div>
+                    <!-- /.info-box-content -->
+                </div>
+                <!-- /.info-box -->
+            </div>
+            <!-- /.col -->
+        </div>
+        <!-- /.row -->
+
+    </div><!--/. container-fluid -->
+</section>
+<!-- /.content -->
+
+<section class="p-3">
+    <h3>گزارشات چک نشده</h3>
+    <div class="table-responsive">
+        <table class="table table-bordered bg-white">
+            <thead>
+                <tr>
+                    <th>
+                        تاریخ
+                    </th>
+                    <th>
+                        آگهی گزارش شده
+                    </th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in notChecked)
+                {
+                    <tr>
+                        <td>
+                            @item.Date
+                        </td>
+                        <td>
+                            @item._Report_SaleAd.Title
+                        </td>
+                        <td>
+                            <a class="btn btn-sm btn-info m-1" asp-controller="Reports" asp-action="Details" asp-route-id="@item.ID" asp-route-returnUrl="@Context.Request.Path"><i class="bi bi-eye"></i></a>
+                            <a class="btn btn-sm btn-danger m-1" asp-controller="Reports" asp-action="Delete" asp-route-id="@item.ID" asp-route-returnUrl="@Context.Request.Path"><i class="bi bi-trash3"></i></a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="p-3">
+    <h3>پیام ها</h3>
+    <div class="table-responsive">
+        <table class="table table-bordered bg-white">
+            <thead>
+                <tr>
+                    <th>
+                        تاریخ
+                    </th>
+                    <th>
+                        ایمیل
+                    </th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in contact)
+                {
+                    <tr>
+                        <td>
+                            @item.Date
+                        </td>
+                        <td>
+                            @item.Email
+                        </td>
+                        <td>
+                            <a class="btn btn-sm btn-info m-1" asp-controller="ContactUs" asp-action="Details" asp-route-id="@item.ID" asp-route-returnUrl="@Context.Request.Path"><i class="bi bi-eye"></i></a>
+                            <a class="btn btn-sm btn-danger m-1" asp-controller="ContactUs" asp-action="Delete" asp-route-id="@item.ID" asp-route-returnUrl="@Context.Request.Path"><i class="bi bi-trash3"></i></a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

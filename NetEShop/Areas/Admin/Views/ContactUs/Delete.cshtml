@@ -1,0 +1,88 @@
+﻿@model Domain.ContactUs
+
+@{
+    ViewData["Title"] = "Delete";
+}
+
+<h1>حذف</h1>
+
+<h3>از حذف این مورد اطمینان دارید؟</h3>
+<div>
+    <h4>بخش ارتباط با ما</h4>
+    <br />
+    <dl class="row">
+        <div class="data-body bg-white border border-dark my-2 mx-1 p-2">
+            <dt class="col-12">
+                @Html.DisplayNameFor(model => model.Title) <i class="bi bi-arrow-left"></i>
+            </dt>
+            <dd class="col-12">
+                @Html.DisplayFor(model => model.Title)
+            </dd>
+            <div class="data-edge"></div>
+        </div>
+
+        <div class="data-body bg-white border border-dark my-2 mx-1 p-2">
+            <dt class="col-12">
+                @Html.DisplayNameFor(model => model.Message) <i class="bi bi-arrow-left"></i>
+            </dt>
+            <dd class="col-12">
+                @Html.DisplayFor(model => model.Message)
+            </dd>
+            <div class="data-edge"></div>
+        </div>
+
+        <div class="data-body bg-white border border-dark my-2 mx-1 p-2">
+            <dt class="col-12">
+                @Html.DisplayNameFor(model => model.NameFamily) <i class="bi bi-arrow-left"></i>
+            </dt>
+            <dd class="col-12">
+                @Html.DisplayFor(model => model.NameFamily)
+            </dd>
+            <div class="data-edge"></div>
+        </div>
+
+        <div class="data-body bg-white border border-dark my-2 mx-1 p-2">
+            <dt class="col-12">
+                @Html.DisplayNameFor(model => model.Email) <i class="bi bi-arrow-left"></i>
+            </dt>
+            <dd class="col-12">
+                @Html.DisplayFor(model => model.Email)
+            </dd>
+            <div class="data-edge"></div>
+        </div>
+
+        <div class="data-body bg-white border border-dark my-2 mx-1 p-2">
+            <dt class="col-12">
+                @Html.DisplayNameFor(model => model.status) <i class="bi bi-arrow-left"></i>
+            </dt>
+            <dd class="col-12">
+                @if (Model.status)
+                {
+                    <span class="badge badge-success">فعال</span>
+                }
+                else
+                {
+                    <span class="badge badge-danger">غیرفعال</span>
+                }
+            </dd>
+            <div class="data-edge"></div>
+        </div>
+
+        <div class="data-body bg-white border border-dark my-2 mx-1 p-2">
+            <dt class="col-12">
+                @Html.DisplayNameFor(model => model.Date) <i class="bi bi-arrow-left"></i>
+            </dt>
+            <dd class="col-12">
+                @Html.DisplayFor(model => model.Date)
+            </dd>
+            <div class="data-edge"></div>
+        </div>
+    </dl>
+    
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="ID" />
+        <input name="returnUrl" value="@ViewBag.returnUrl" type="hidden" />
+        <input type="submit" value="حذف" class="btn btn-danger" /> |
+        <a href="@ViewBag.returnUrl">بازگشت</a>
+    </form>
+</div>

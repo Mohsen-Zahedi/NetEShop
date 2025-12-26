@@ -1,0 +1,195 @@
+﻿@model Domain.SaleAd
+
+@{
+    ViewData["Title"] = "Delete";
+}
+
+<h1>حذف</h1>
+
+<h3>از حذف این مورد اطمینان دارید؟</h3>
+<div>
+    <h4>آگهی</h4>
+    <br />
+    <dl class="row">
+        <div class="data-body bg-white border border-dark my-2 mx-1 p-2">
+            <dt class="col-12">
+                @Html.DisplayNameFor(model => model.Title) <i class="bi bi-arrow-left"></i>
+            </dt>
+            <dd class="col-12">
+                @Html.DisplayFor(model => model.Title)
+            </dd>
+            <div class="data-edge"></div>
+        </div>
+
+        <div class="data-body bg-white border border-dark my-2 mx-1 p-2">
+            <dt class="col-12">
+                @Html.DisplayNameFor(model => model.Price) <i class="bi bi-arrow-left"></i>
+            </dt>
+            <dd class="col-12">
+                @Html.DisplayFor(model => model.Price)
+            </dd>
+            <div class="data-edge"></div>
+        </div>
+
+        <div class="data-body bg-white border border-dark my-2 mx-1 p-2">
+            <dt class="col-12">
+                @Html.DisplayNameFor(model => model.Description) <i class="bi bi-arrow-left"></i>
+            </dt>
+            <dd class="col-12">
+                @Html.DisplayFor(model => model.Description)
+            </dd>
+            <div class="data-edge"></div>
+        </div>
+
+        <div class="data-body bg-white border border-dark my-2 mx-1 p-2">
+            <dt class="col-12">
+                @Html.DisplayNameFor(model => model.Text) <i class="bi bi-arrow-left"></i>
+            </dt>
+            <dd class="col-12">
+                @Html.DisplayFor(model => model.Text)
+            </dd>
+            <div class="data-edge"></div>
+        </div>
+
+        <div class="data-body bg-white border border-dark my-2 mx-1 p-2">
+            <dt class="col-12">
+                @Html.DisplayNameFor(model => model.Date) <i class="bi bi-arrow-left"></i>
+            </dt>
+            <dd class="col-12">
+                @Html.DisplayFor(model => model.Date)
+            </dd>
+            <div class="data-edge"></div>
+        </div>
+
+        <div class="data-body bg-white border border-dark my-2 mx-1 p-2">
+            <dt class="col-12">
+                @Html.DisplayNameFor(model => model.Status) <i class="bi bi-arrow-left"></i>
+            </dt>
+            <dd class="col-12">
+                @if (Model.Status == false)
+                {
+                    <span class="badge badge-danger">تایید نشده</span>
+                }
+                else
+                {
+                    <span class="badge badge-success">تایید شده</span>
+                }
+            </dd>
+            <div class="data-edge"></div>
+        </div>
+
+        <div class="data-body bg-white border border-dark my-2 mx-1 p-2">
+            <dt class="col-12">
+                @Html.DisplayNameFor(model => model.Visits) <i class="bi bi-arrow-left"></i>
+            </dt>
+            <dd class="col-12">
+                @Html.DisplayFor(model => model.Visits)
+            </dd>
+            <div class="data-edge"></div>
+        </div>
+
+        <div class="data-body bg-white border border-dark my-2 mx-1 p-2">
+            <dt class="col-12">
+                @Html.DisplayNameFor(model => model.Special) <i class="bi bi-arrow-left"></i>
+            </dt>
+            <dd class="col-12">
+                @if (Model.Special == false)
+                {
+                    <span class="badge badge-primary">معمولی</span>
+                }
+                else
+                {
+                    <span class="badge badge-warning">ویژه</span>
+                }
+            </dd>
+            <div class="data-edge"></div>
+        </div>
+
+        <div class="data-body bg-white border border-dark my-2 mx-1 p-2">
+            <dt class="col-12">
+                @Html.DisplayNameFor(model => model.SpecialDate) <i class="bi bi-arrow-left"></i>
+            </dt>
+            <dd class="col-12">
+                @Html.DisplayFor(model => model.SpecialDate)
+            </dd>
+            <div class="data-edge"></div>
+        </div>
+
+        <div class="data-body bg-white border border-dark my-2 mx-1 p-2">
+            <dt class="col-12">
+                @Html.DisplayNameFor(model => model.Brand) <i class="bi bi-arrow-left"></i>
+            </dt>
+            <dd class="col-12">
+                @Html.DisplayFor(model => model.Brand)
+            </dd>
+            <div class="data-edge"></div>
+        </div>
+
+        <div class="data-body bg-white border border-dark my-2 mx-1 p-2">
+            <dt class="col-12">
+                @Html.DisplayNameFor(model => model.Model) <i class="bi bi-arrow-left"></i>
+            </dt>
+            <dd class="col-12">
+                @Html.DisplayFor(model => model.Model)
+            </dd>
+            <div class="data-edge"></div>
+        </div>
+
+        <div class="data-body bg-white border border-dark my-2 mx-1 p-2">
+            <dt class="col-12">
+                @Html.DisplayNameFor(model => model.UserId) <i class="bi bi-arrow-left"></i>
+            </dt>
+            <dd class="col-12">
+                @Html.DisplayFor(model => model.UserId)
+            </dd>
+            <div class="data-edge"></div>
+        </div>
+
+        <div class="data-body bg-white border border-dark my-2 mx-1 p-2">
+            <dt class="col-12">
+                نوع آگهی <i class="bi bi-arrow-left"></i>
+            </dt>
+            <dd class="col-12">
+                @Html.DisplayFor(model => model._SaleAd_TypeOfAd.Title)
+            </dd>
+            <div class="data-edge"></div>
+        </div>
+
+        <div class="data-body bg-white border border-dark my-2 mx-1 p-2">
+            <dt class="col-12">
+                نوع کالا <i class="bi bi-arrow-left"></i>
+            </dt>
+            <dd class="col-12">
+                @Html.DisplayFor(model => model._SaleAd_ProductType.Title)
+            </dd>
+            <div class="data-edge"></div>
+        </div>
+
+        <div class="data-body bg-white border border-dark my-2 mx-1 p-2">
+            <dt class="col-12">
+                دسته کالا <i class="bi bi-arrow-left"></i> @Html.DisplayFor(model => model._SaleAd_Categories.Title)
+            </dt>
+            <dd class="col-12">
+                <img src="~/Upload/Category/@Model._SaleAd_Categories.Icon" />
+            </dd>
+            <div class="data-edge"></div>
+        </div>
+
+        <div class="data-body bg-white border border-dark my-2 mx-1 p-2">
+            <dt class="col-12">
+                زیرمجموعه کالا <i class="bi bi-arrow-left"></i>
+            </dt>
+            <dd class="col-12">
+                @Html.DisplayFor(model => model._SaleAd_SubCategories.Title)
+            </dd>
+            <div class="data-edge"></div>
+        </div>
+    </dl>
+    
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="ID" />
+        <input type="hidden" name="returnUrl" value="@ViewBag.returnUrl" />
+        <a class="btn btn-outline-secondary" href="@ViewBag.returnUrl">بازگشت</a>
+        <input type="submit" value="حذف" class="btn btn-danger" />
+    </form>
+</div>

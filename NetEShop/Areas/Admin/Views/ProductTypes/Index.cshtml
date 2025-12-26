@@ -1,0 +1,34 @@
+﻿@model IEnumerable<Domain.ProductType>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>نوع کالا</h1>
+
+<p>
+    <a class="px-3 btn btn-success" asp-action="Create"><i class="bi bi-plus-circle"></i></a>
+</p>
+<table class="table bg-white">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Title)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Title)
+            </td>
+            <td>
+                    <a class="btn btn-sm btn-warning" asp-action="Edit" asp-route-id="@item.ID"><i class="bi bi-pencil-square text-white"></i></a>
+                    <a class="btn btn-sm btn-danger" asp-action="Delete" asp-route-id="@item.ID"><i class="bi bi-trash3"></i></a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

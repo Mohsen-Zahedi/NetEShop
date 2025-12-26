@@ -1,0 +1,28 @@
+﻿@model Domain.Rules
+
+@{
+    ViewData["Title"] = "Delete";
+}
+
+<h1>حذف اطلاعات</h1>
+
+<h3>آیا از حذف این مورد اطمینان دارید؟</h3>
+<div>
+    <dl class="row">
+        <div class="data-body bg-white border border-dark my-2 mx-1 p-2">
+            <dt>
+                @Html.DisplayNameFor(model => model.Title)
+            </dt>
+            <dd>
+                @Html.DisplayFor(model => model.Title)
+            </dd>
+            <div class="data-edge"></div>
+        </div>
+    </dl>
+    
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="ID" />
+        <input type="submit" value="حذف" class="btn btn-danger" /> |
+        <a asp-action="Index">بازگشت</a>
+    </form>
+</div>

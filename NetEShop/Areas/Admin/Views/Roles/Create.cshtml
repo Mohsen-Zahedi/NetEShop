@@ -1,0 +1,30 @@
+﻿
+    @model Microsoft.AspNetCore.Identity.IdentityRole  
+      
+    @{  
+        ViewData["Title"] = "Create";  
+    }  
+   
+  
+    <div class="row">  
+        <div class="col-md-4">  
+            <form asp-action="Create">  
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>  
+                <div class="form-group">  
+                    <label class="control-label">نام نقش</label>  
+                    <input asp-for="Name" class="form-control" />  
+                    <span asp-validation-for="Name" class="text-danger"></span>  
+                </div>  
+                <div class="form-group">  
+                    <input type="submit" value="ذخیره" class="btn btn-primary" />  
+                </div>  
+            </form>  
+        </div>  
+    </div>  
+    <div>  
+        <a asp-action="Index">بازگشت</a>  
+    </div>  
+    @section Scripts {  
+        @{await Html.RenderPartialAsync("_ValidationScriptsPartial");  
+        }  
+    }  

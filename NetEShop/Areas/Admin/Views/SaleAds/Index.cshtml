@@ -1,0 +1,79 @@
+﻿@model IEnumerable<Domain.SaleAd>
+
+
+@{
+    ViewData["Title"] = "آگهی های تایید نشده";
+}
+
+<h1>بررسی آگهی ها</h1>
+
+<br />
+<h3 class="mb-4">آگهی های تایید نشده</h3>
+
+<a class="btn btn-sm btn-info round px-4 mb-4" asp-action="Archive">آرشیو آگهی ها</a>
+
+<div class="row">
+    @if (Model.Count() == 0)
+    {
+        <div class="alert alert-primary" role="alert">
+            در حال حاضر آگهی تایید نشده ای وجود ندارد.
+        </div>
+    }
+    else
+    {
+        @foreach (var item in Model)
+        {
+            <div class="col-12 col-md-4 col-lg-3 mb-3">
+                <div class="card h-100" style="width: 100%;">
+                    <div style="height: 200px; overflow: hidden;">
+                        <img src="/Upload/Ad/@item._SaleAd_PhotoGalleries.FirstOrDefault()?.Title" class="card-img-top w-100 h-100" alt="item.Title">
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title text-truncate">@Html.DisplayFor(modelItem => item.Title)</h5>
+                        <p class="card-text text-truncate">@item.Description</p>
+                        <div>
+                            <a class="btn btn-sm btn-primary" asp-action="Details" asp-route-id="@item.ID" asp-route-returnUrl="@Context.Request.Path"><i class="bi bi-eye"></i></a>
+                            <a class="btn btn-sm btn-danger" asp-action="Delete" asp-route-id="@item.ID" asp-route-returnUrl="@Context.Request.Path"><i class="bi bi-trash3"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+</div>
+
+<nav aria-label="Page navigation example">
+    <ul class="pagination pagination-sm justify-content-center">
+        @if (ViewBag.pageNumber > 1)
+        {
+            <li class="page-item"><a class="page-link" asp-area="Admin" asp-controller="SaleAds" asp-action="Index" asp-route-PageNumber="1">1</a></li>
+        }
+
+        @if (ViewBag.pageNumber > 3)
+        {
+            <li class="page-item"><a class="page-link" asp-area="Admin" asp-controller="SaleAds" asp-action="Index" asp-route-PageNumber="@(ViewBag.pageNumber - 2)">@(ViewBag.pageNumber - 2)</a></li>
+        }
+
+        @if (ViewBag.pageNumber > 2)
+        {
+            <li class="page-item"><a class="page-link" asp-area="Admin" asp-controller="SaleAds" asp-action="Index" asp-route-PageNumber="@(ViewBag.pageNumber - 1)">@(ViewBag.pageNumber - 1)</a></li>
+        }
+
+        <li class="page-item active"><a class="page-link" asp-area="Admin" asp-controller="SaleAds" asp-action="Index" asp-route-PageNumber="@ViewBag.pageNumber">@ViewBag.pageNumber</a></li>
+
+        @if ((ViewBag.pageNumber + 1) <= ViewBag.pageNumberCount)
+        {
+            <li class="page-item"><a class="page-link" asp-area="Admin" asp-controller="SaleAds" asp-action="Index" asp-route-PageNumber="@(ViewBag.pageNumber + 1)">@(ViewBag.pageNumber + 1)</a></li>
+        }
+
+        @if ((ViewBag.pageNumber + 2) <= ViewBag.pageNumberCount)
+        {
+            <li class="page-item"><a class="page-link" asp-area="Admin" asp-controller="SaleAds" asp-action="Index" asp-route-PageNumber="@(ViewBag.pageNumber + 2)">@(ViewBag.pageNumber + 2)</a></li>
+        }
+
+        @if (ViewBag.pageNumberCount > 3 && ViewBag.pageNumber != ViewBag.pageNumberCount && ViewBag.pageNumberCount != ViewBag.pageNumber + 2 && ViewBag.pageNumberCount != ViewBag.pageNumber + 1)
+        {
+            <li class="page-item"><a class="page-link" asp-area="Admin" asp-controller="SaleAds" asp-action="Index" asp-route-PageNumber="@ViewBag.pageNumberCount">@ViewBag.pageNumberCount</a></li>
+        }
+    </ul>
+</nav>

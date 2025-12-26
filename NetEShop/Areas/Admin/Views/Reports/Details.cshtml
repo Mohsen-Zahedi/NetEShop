@@ -1,0 +1,68 @@
+﻿@model Domain.Report
+
+@{
+    ViewData["Title"] = "Details";
+    @if (ViewBag.returnUrl == null)
+    {
+        ViewData["returnUrl"] = "/Admin/Reports/Index";
+    }
+}
+
+<h1>اطلاعات</h1>
+
+<div>
+    <h4>گزارشات</h4>
+    <br />
+    <dl class="row">
+
+        <div class="data-body bg-white border border-dark my-2 mx-1 p-2">
+            <dt class="col-12">
+                @Html.DisplayNameFor(model => model.Date) <i class="bi bi-arrow-left"></i>
+            </dt>
+            <dd class="col-12">
+                @Html.DisplayFor(model => model.Date)
+            </dd>
+            <div class="data-edge"></div>
+        </div>
+
+        <div class="data-body bg-white border border-dark my-2 mx-1 p-2">
+            <dt class="col-12">
+                آگهی گزارش شده <i class="bi bi-arrow-left"></i>
+            </dt>
+            <dd class="col-12">
+                @Html.DisplayFor(model => model._Report_SaleAd.Title)
+            </dd>
+            <div class="data-edge"></div>
+        </div>
+
+        <div class="data-body bg-white border border-dark my-2 mx-1 p-2">
+            <dt class="col-12">
+                @Html.DisplayNameFor(model => model.status) <i class="bi bi-arrow-left"></i>
+            </dt>
+            <dd class="col-12">
+                @if (Model.status)
+                {
+                    <span class="badge badge-success">بررسی شده</span>
+                }
+                else
+                {
+                    <span class="badge badge-danger">بررسی نشده</span>
+                }
+            </dd>
+            <div class="data-edge"></div>
+        </div>
+
+    </dl>
+</div>
+<div>
+    <a href="@ViewBag.returnUrl" class="btn btn-outline-secondary">بازگشت</a>
+    <a asp-controller="SaleAds" asp-action="Details" asp-route-id="@Model._Report_SaleAd.ID" asp-route-returnUrl="@Context.Request.Path" class="btn btn-warning">مشاهده آگهی</a>
+    <form asp-action="Checked" method="post" class="d-inline-block">
+        <input name="id" value="@Model.ID" type="hidden" />
+        <input name="returnUrl" value="@ViewBag.returnUrl" type="hidden" />
+        @if(Model.status == false)
+        {
+            <input type="submit" class="btn btn-success" value="تایید به عنوان چک شده">
+        }
+    </form>
+</div>

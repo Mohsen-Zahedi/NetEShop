@@ -1,0 +1,67 @@
+﻿@model IEnumerable<Domain.Payment>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>مدیریت پرداخت ها</h1>
+
+<table class="table bg-white">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Authority)
+            </th>
+@*             <th>
+                @Html.DisplayNameFor(model => model.RefId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.AdId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.UserId)
+            </th> *@
+            <th>
+                @Html.DisplayNameFor(model => model.Price)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Status)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Authority)
+            </td>
+@*             <td>
+                @Html.DisplayFor(modelItem => item.RefId)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.AdId)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.UserId)
+            </td> *@
+            <td>
+                @Html.DisplayFor(modelItem => item.Price)
+            </td>
+            <td>
+                    @if (item.Status)
+                    {
+                        <span class="badge badge-success"><i class="fa fa-check"></i></span>
+                    }
+                    else
+                    {
+                        <span class="badge badge-danger"><i class="fa fa-times"></i></span>
+                    }
+            </td>
+            <td>
+                <a class="btn btn-sm btn-info" asp-action="Details" asp-route-id="@item.ID"><i class="bi bi-info-square"></i></a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

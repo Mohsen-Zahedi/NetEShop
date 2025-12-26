@@ -1,0 +1,59 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using NetEShop.Data;
+@inject UserManager<ApplicationUser> _userManager
+
+<header id="header" class="clearfix">
+	<!-- navbar -->
+	<nav class="navbar navbar-default navbar-expand-lg">
+		<div class="container">
+			<button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#tr-mainmenu" aria-controls="tr-mainmenu" aria-expanded="false" aria-label="Toggle navigation">
+				<span class="navbar-toggler-icon"><i class="fa fa-align-justify"></i></span>
+			</button>
+			<a class="navbar-brand" asp-controller="Home" asp-action="Index"><img class="img-fluid" src="~/images/logo.png" alt="Logo"></a>
+
+			<div class="collapse navbar-collapse" id="tr-mainmenu">
+				<ul class="nav navbar-nav">
+					<li><a asp-area="" asp-controller="Home" asp-action="Index"><i class="bi bi-house"></i> خانه</a></li>
+					<li><a asp-area="" asp-controller="Home" asp-action="AboutUs"><i class="bi bi-info-circle"></i> درباره ما</a></li>
+					<li><a asp-area="" asp-controller="Home" asp-action="ContactUs"><i class="bi bi-telephone"></i> پشتیبانی</a></li>
+					@if (User.Identity.IsAuthenticated && await _userManager.IsInRoleAsync(await _userManager.GetUserAsync(User), "ادمین"))
+					{
+						<li><a asp-area="Admin" asp-controller="ControlPanel" asp-action="Index"><i class="bi bi-gear"></i> پنل مدیریت</a></li>
+					}
+				</ul>
+			</div>
+
+			<div class="nav-right">
+				<div class="dropdown language-dropdown">
+					<i class="fa fa-globe"></i>
+					<a data-toggle="dropdown" href="#"><span class="change-text">ایران</span> <i class="fa fa-angle-down"></i></a>
+					<ul class="dropdown-menu language-change">
+						<li><a href="#">ایران</a></li>
+						<li><a href="#">عراق</a></li>
+						<li><a href="#">چین</a></li>
+						<li><a href="#">روسیه</a></li>
+					</ul>
+				</div><!-- language-dropdown -->
+				@if (User.Identity.IsAuthenticated)
+				{
+					<ul class="sign-in">
+						<li><a asp-controller="Account" asp-action="Profile"><i class="fa fa-user"></i></a> </li> /
+						<a asp-area="Identity" asp-controller="Account" asp-action="Logout">خروج</a>
+					</ul>
+				}
+				else
+				{
+					<!-- sign-in -->
+					<ul class="sign-in">
+						<li><i class="fa fa-user"></i></li>
+						<li><a asp-area="Identity" asp-controller="Account" asp-action="Login">ورود</a></li>
+						<li><a asp-area="Identity" asp-controller="Account" asp-action="Register">ثبت‌نام</a></li>
+					</ul>
+					<!-- sign-in -->
+				}
+				<a asp-area="" asp-controller="Account" asp-action="Category" class="btn">افزودن آگهی</a>
+			</div>
+
+		</div><!-- container -->
+	</nav><!-- navbar -->
+</header>

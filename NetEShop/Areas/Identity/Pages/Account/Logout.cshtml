@@ -1,0 +1,34 @@
+﻿@page
+@model LogoutModel
+@{
+    ViewData["Title"] = "خروج";
+}
+
+<header>
+    @{
+        if (User.Identity?.IsAuthenticated ?? false)
+        {
+            <section id="main" class="clearfix text-center">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-10 offset-md-1">
+                            <div class="found-section section text-right">
+                                <h1 style="font-size:xx-large !important">@ViewData["Title"]</h1>
+                                <br /><br />
+                                <h2>آیا قصد خروج از اکانت خود را دارید؟</h2>
+                                <br />
+                                <form class="form-inline d-inline-block" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Page("/", new { area = "" })" method="post">
+                                    <button type="submit" class="btn btn-danger px-4">خروج</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        }
+        else
+        {
+            <p>شما هم اکنون از اکانتی استفاده نمی کنید.</p>
+        }
+    }
+</header>

@@ -1,0 +1,36 @@
+﻿@model Domain.CategoryDetails
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>اطلاعات</h1>
+
+<div>
+    <h4>جزئیات دسته</h4>
+    <br />
+    <dl class="row">
+        <div class="data-body bg-white border border-dark my-2 mx-1 p-2">
+            <dt class="col-12">
+                @Html.DisplayNameFor(model => model.Title) <i class="bi bi-arrow-left"></i>
+            </dt>
+            <dd class="col-12">
+                @Html.DisplayFor(model => model.Title)
+            </dd>
+            <div class="data-edge"></div>
+        </div>
+        <div class="data-body bg-white border border-dark my-2 mx-1 p-2">
+            <dt class="col-12">
+                دسته <i class="bi bi-arrow-left"></i>
+            </dt>
+            <dd class="col-12">
+                @Html.DisplayFor(model => model._CategoryDetails_Categories.Title)
+            </dd>
+            <div class="data-edge"></div>
+        </div>
+    </dl>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model?.ID">ویرایش</a> |
+    <a asp-action="Index">بازگشت</a>
+</div>

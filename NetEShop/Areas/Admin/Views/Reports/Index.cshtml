@@ -1,0 +1,83 @@
+﻿@model IEnumerable<Domain.Report>
+
+@{
+    ViewData["Title"] = "Index";
+    var notChecked = ViewBag.NotChecked;
+}
+
+<h1>گزارشات</h1>
+
+<br />
+<h3>لیست گزارشات</h3>
+<table class="table bg-white">
+    <thead>
+        <tr>
+            <th>
+                آگهی گزارش شده
+            </th>
+            <th>
+                وضعیت
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item._Report_SaleAd.Title)
+            </td>
+            <td>
+                    @if (item.status)
+                    {
+                        <span class="badge badge-success"><i class="fa fa-check"></i></span>
+                    }
+                    else
+                    {
+                        <span class="badge badge-danger"><i class="fa fa-times"></i></span>
+                    }
+            </td>
+            <td>
+                    <a class="btn btn-sm btn-info" asp-action="Details" asp-route-id="@item.ID" asp-route-returnUrl="@(Context.Request.Path + Context.Request.QueryString)"><i class="bi bi-eye"></i></a>
+                    <a class="btn btn-sm btn-danger" asp-action="Delete" asp-route-id="@item.ID" asp-route-returnUrl="@(Context.Request.Path + Context.Request.QueryString)"><i class="bi bi-trash3"></i></a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
+
+<nav aria-label="Page navigation example">
+    <ul class="pagination pagination-sm justify-content-center">
+        @if (ViewBag.pageNumber > 1)
+        {
+            <li class="page-item"><a class="page-link" asp-area="Admin" asp-controller="Reports" asp-action="Index" asp-route-pageNumber="1">1</a></li>
+        }
+
+        @if (ViewBag.pageNumber > 3)
+        {
+            <li class="page-item"><a class="page-link" asp-area="Admin" asp-controller="Reports" asp-action="Index" asp-route-pageNumber="@(ViewBag.pageNumber - 2)">@(ViewBag.pageNumber - 2)</a></li>
+        }
+
+        @if (ViewBag.pageNumber > 2)
+        {
+            <li class="page-item"><a class="page-link" asp-area="Admin" asp-controller="Reports" asp-action="Index" asp-route-pageNumber="@(ViewBag.pageNumber - 1)">@(ViewBag.pageNumber - 1)</a></li>
+        }
+
+        <li class="page-item active"><a class="page-link" asp-area="Admin" asp-controller="Reports" asp-action="Index" asp-route-pageNumber="@ViewBag.pageNumber">@ViewBag.pageNumber</a></li>
+
+        @if ((ViewBag.pageNumber + 1) <= ViewBag.pageNumberCount)
+        {
+            <li class="page-item"><a class="page-link" asp-area="Admin" asp-controller="Reports" asp-action="Index" asp-route-pageNumber="@(ViewBag.pageNumber + 1)">@(ViewBag.pageNumber + 1)</a></li>
+        }
+
+        @if ((ViewBag.pageNumber + 2) <= ViewBag.pageNumberCount)
+        {
+            <li class="page-item"><a class="page-link" asp-area="Admin" asp-controller="Reports" asp-action="Index" asp-route-pageNumber="@(ViewBag.pageNumber + 2)">@(ViewBag.pageNumber + 2)</a></li>
+        }
+
+        @if (ViewBag.pageNumberCount > 3 && ViewBag.pageNumber != ViewBag.pageNumberCount && ViewBag.pageNumberCount != ViewBag.pageNumber + 2 && ViewBag.pageNumberCount != ViewBag.pageNumber + 1)
+        {
+            <li class="page-item"><a class="page-link" asp-area="Admin" asp-controller="Reports" asp-action="Index" asp-route-pageNumber="@ViewBag.pageNumberCount">@ViewBag.pageNumberCount</a></li>
+        }
+    </ul>
+</nav>

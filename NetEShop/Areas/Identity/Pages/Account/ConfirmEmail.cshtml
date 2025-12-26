@@ -1,0 +1,19 @@
+﻿@page
+@model ConfirmEmailModel
+@{
+    ViewData["Title"] = "تایید ایمیل";
+}
+
+<section id="main" class="clearfix text-center">
+	<div class="container">
+		<div class="row">
+			<div class="col-md-10 offset-md-1">
+				<div class="found-section section">
+					<h2>@ViewData["Title"]</h2>
+					<p> @Model.StatusMessage </p>
+					<a href="index.html" class="btn btn-primary">برگشت به خانه</a>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
